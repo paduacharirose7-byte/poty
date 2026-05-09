@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charirose Padua — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #C2185B;
+    --rose-dark: #880E4F;
+    --rose-light: #F8BBD0;
+    --rose-pale: #FCE4EC;
+    --cream: #FFF8F3;
+    --charcoal: #1A1018;
+    --warm-gray: #6E5F68;
+    --gold: #D4A847;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.3s, height 0.3s;
+    mix-blend-mode: multiply;
+  }
+  body:hover .cursor { transform: translate(-50%, -50%); }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(255,248,243,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(194,24,91,0.15);
+    animation: slideDown 0.8s ease both;
+  }
+  @keyframes slideDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:none; } }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--rose-dark);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.825rem;
+    font-weight: 500;
+    color: var(--warm-gray);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 4rem 6rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--rose);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--charcoal);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .hero-name span { color: var(--rose); }
+  .hero-title {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--warm-gray);
+    margin-top: 1.25rem;
+    line-height: 1.7;
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s ease both;
+  }
+  .btn-primary {
+    background: var(--rose);
+    color: white;
+    padding: 0.875rem 2rem;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--rose);
+    padding: 0.875rem 2rem;
+    border: 1.5px solid var(--rose);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--rose-pale); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg-shape {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, var(--rose-pale) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.3s ease both;
+  }
+  .hero-photo-wrap {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .hero-photo-frame {
+    width: 340px; height: 420px;
+    position: relative;
+  }
+  .hero-photo-frame::before {
+    content: '';
+    position: absolute;
+    top: -16px; right: -16px;
+    width: 100%; height: 100%;
+    border: 2px solid var(--rose-light);
+    z-index: 0;
+  }
+  .hero-photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top;
+    position: relative;
+    z-index: 1;
+    display: block;
+    filter: sepia(8%) contrast(1.05);
+  }
+  .hero-photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--rose-pale) 0%, var(--rose-light) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-photo-placeholder .initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--rose);
+    opacity: 0.5;
+  }
+
+  /* Floating stat cards */
+  .stat-card {
+    position: absolute;
+    background: white;
+    border: 0.5px solid var(--rose-light);
+    padding: 0.875rem 1.25rem;
+    box-shadow: 0 8px 32px rgba(194,24,91,0.08);
+    z-index: 3;
+    opacity: 0;
+    animation: fadeUp 0.8s ease both;
+  }
+  .stat-card:nth-child(2) { top: 22%; right: 5%; animation-delay: 1.1s; }
+  .stat-card:nth-child(3) { bottom: 20%; left: 5%; animation-delay: 1.3s; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--rose);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--warm-gray);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Scrolling ticker */
+  .ticker {
+    background: var(--rose);
+    color: white;
+    overflow: hidden;
+    padding: 0.75rem 0;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-block;
+    animation: ticker 25s linear infinite;
+  }
+  .ticker-track span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0 2.5rem;
+  }
+  .ticker-track span::after {
+    content: '✦';
+    margin-left: 2.5rem;
+    opacity: 0.6;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 4rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .section-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--rose); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-left .big-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--rose-light);
+    line-height: 1;
+    margin-bottom: -2rem;
+  }
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    margin-bottom: 1.5rem;
+  }
+  .lang-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .chip {
+    background: var(--rose-pale);
+    color: var(--rose-dark);
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--rose-light);
+  }
+  .about-right {}
+
+  /* Skills bento */
+  .skills-bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rose-light);
+    border: 1px solid var(--rose-light);
+  }
+  .skill-cell {
+    background: var(--cream);
+    padding: 1.75rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-cell::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--rose);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .skill-cell:hover { background: white; }
+  .skill-cell:hover::before { transform: scaleX(1); }
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .skill-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 0.35rem;
+  }
+  .skill-desc {
+    font-size: 0.75rem;
+    color: var(--warm-gray);
+    line-height: 1.5;
+  }
+
+  /* Experience timeline */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--rose), var(--rose-light));
+  }
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3.5rem 2.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: none; }
+  .timeline-dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 6px;
+    width: 14px; height: 14px;
+    background: var(--rose);
+    border-radius: 50%;
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 1px var(--rose);
+  }
+  .timeline-date {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--rose);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.2rem;
+  }
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    margin-bottom: 1rem;
+  }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.875rem;
+    color: var(--warm-gray);
+    line-height: 1.6;
+    padding-left: 1.25rem;
+    position: relative;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--rose);
+    font-size: 0.75rem;
+  }
+
+  /* Portfolio / Skills showcase */
+  .skills-showcase { background: var(--charcoal); color: white; }
+  .skills-showcase .section-title { color: white; }
+  .skills-showcase .section-label { color: var(--rose-light); }
+  .skills-showcase .section-label::after { background: var(--rose-light); }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-top: 3rem;
+  }
+  .tool-card {
+    background: var(--charcoal);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .tool-card:hover { background: rgba(194,24,91,0.15); }
+  .tool-card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .tool-card-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 0.25rem;
+  }
+  .tool-card-type {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Contact */
+  .contact-wrap {
+    background: white;
+    border: 1px solid var(--rose-light);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-info-icon {
+    width: 44px; height: 44px;
+    background: var(--rose-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-info-label { font-size: 0.7rem; color: var(--warm-gray); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-info-val { font-size: 0.95rem; font-weight: 500; color: var(--charcoal); }
+
+  .contact-right { text-align: center; }
+  .contact-big-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: var(--rose-pale);
+    line-height: 1;
+    margin-bottom: -2rem;
+  }
+  .contact-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-tagline span { color: var(--rose); }
+
+  /* Footer */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  footer strong { color: var(--rose-light); }
+
+  /* Animations */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 800px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2rem 3rem; }
+    .hero-right { display: none; }
+    .container { padding: 0 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-bento { grid-template-columns: repeat(2, 1fr); }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">C.P.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#tools">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Marketing Designer & Creative Professional</div>
+    <h1 class="hero-name">
+      Chari<span>rose</span><br>Padua
+    </h1>
+    <p class="hero-title">
+      Visual storyteller crafting compelling brand identities, marketing collaterals, and customer experiences that leave lasting impressions.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Let's Connect</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <div class="hero-photo-placeholder">
+          <div class="initials">CP</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years in Design</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <span>Graphic Design</span>
+    <span>Adobe Photoshop</span>
+    <span>Adobe Illustrator</span>
+    <span>Brand Identity</span>
+    <span>Canva</span>
+    <span>Social Media Design</span>
+    <span>Customer Engagement</span>
+    <span>Sales Promotions</span>
+    <span>Marketing Collaterals</span>
+    <span>Graphic Design</span>
+    <span>Adobe Photoshop</span>
+    <span>Adobe Illustrator</span>
+    <span>Brand Identity</span>
+    <span>Canva</span>
+    <span>Social Media Design</span>
+    <span>Customer Engagement</span>
+    <span>Sales Promotions</span>
+    <span>Marketing Collaterals</span>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Creative mind,<br>driven by design.</h2>
+        <p class="about-text">
+          I'm a creative and dynamic professional with a genuine passion for visual storytelling. From crafting scroll-stopping social media graphics to building cohesive brand identities, I bring ideas to life with precision and purpose.
+        </p>
+        <p class="about-text">
+          My journey spans marketing design, customer engagement, and sales — giving me a unique understanding of how design connects with real people and drives real results.
+        </p>
+        <div class="lang-chips">
+          <span class="chip">🌐 English</span>
+          <span class="chip">🌐 Filipino</span>
+          <span class="chip">🌐 Bisaya</span>
+        </div>
+      </div>
+      <div class="about-right reveal">
+        <div class="skills-bento">
+          <div class="skill-cell">
+            <div class="skill-icon">🎨</div>
+            <div class="skill-name">Graphic Design</div>
+            <div class="skill-desc">Posters, banners, social media graphics that stand out</div>
+          </div>
+          <div class="skill-cell">
+            <div class="skill-icon">🖊️</div>
+            <div class="skill-name">Brand Identity</div>
+            <div class="skill-desc">Logos, visual templates, and consistent brand systems</div>
+          </div>
+          <div class="skill-cell">
+            <div class="skill-icon">📱</div>
+            <div class="skill-name">Social Media</div>
+            <div class="skill-desc">Engaging digital content for online campaigns</div>
+          </div>
+          <div class="skill-cell">
+            <div class="skill-icon">🤝</div>
+            <div class="skill-name">Customer Engagement</div>
+            <div class="skill-desc">Building rapport and lasting relationships</div>
+          </div>
+          <div class="skill-cell">
+            <div class="skill-icon">📣</div>
+            <div class="skill-name">Sales & Promotions</div>
+            <div class="skill-desc">Product demos and targeted marketing strategies</div>
+          </div>
+          <div class="skill-cell">
+            <div class="skill-icon">📅</div>
+            <div class="skill-name">Organization</div>
+            <div class="skill-desc">Calendar management, data entry, CRM tools</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" style="background: white;">
+  <div class="container">
+    <div class="section-label reveal">Experience</div>
+    <h2 class="section-title reveal">A career built on<br>creativity & connection.</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Sep 2025 – Oct 2025</div>
+        <div class="timeline-role">Customer Engagement Caller</div>
+        <div class="timeline-company">Global Food Week · Remote</div>
+        <ul class="timeline-bullets">
+          <li>Made outbound calls to confirm attendance for Global Food Week events</li>
+          <li>Assisted customers with date selection and scheduling</li>
+          <li>Encouraged app downloads to enhance the customer experience</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jul 2022 – Oct 2023</div>
+        <div class="timeline-role">Marketing Designer</div>
+        <div class="timeline-company">Freelance / Self-Employed · Remote</div>
+        <ul class="timeline-bullets">
+          <li>Designed marketing collaterals — social media graphics, posters, promotional materials — using Adobe Photoshop, Illustrator, and Canva</li>
+          <li>Developed brand identity assets including logos, banners, and visual templates</li>
+          <li>Collaborated directly with clients to deliver on-brand creative outputs</li>
+          <li>Managed multiple design projects simultaneously while meeting deadlines</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Nov 2020 – May 2021</div>
+        <div class="timeline-role">Sales Promoter</div>
+        <div class="timeline-company">ACS – Puerto Gaisano · Cagayan de Oro City</div>
+        <ul class="timeline-bullets">
+          <li>Promoted products through diverse marketing strategies to drive brand awareness</li>
+          <li>Conducted product demonstrations and provided exceptional customer service</li>
+          <li>Collaborated with team to consistently achieve sales targets</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Feb 2018 – Jan 2019</div>
+        <div class="timeline-role">Tour Attendant</div>
+        <div class="timeline-company">Rural Tours · Cagayan</div>
+        <ul class="timeline-bullets">
+          <li>Ensured safe and comfortable journeys for passengers</li>
+          <li>Handled fare collection and provided route information</li>
+          <li>Addressed passenger inquiries with professionalism</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tools & Skills -->
+<section id="tools" class="skills-showcase">
+  <div class="container">
+    <div class="section-label reveal">Tools & Software</div>
+    <h2 class="section-title reveal">Fluent in the<br>tools of the trade.</h2>
+    <div class="tools-grid reveal">
+      <div class="tool-card">
+        <span class="tool-card-icon">🎭</span>
+        <div class="tool-card-name">Adobe Photoshop</div>
+        <div class="tool-card-type">Design</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-card-icon">✏️</span>
+        <div class="tool-card-name">Adobe Illustrator</div>
+        <div class="tool-card-type">Design</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-card-icon">🌸</span>
+        <div class="tool-card-name">Canva</div>
+        <div class="tool-card-type">Design</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-card-icon">📊</span>
+        <div class="tool-card-name">Microsoft Office</div>
+        <div class="tool-card-type">Productivity</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-card-icon">📧</span>
+        <div class="tool-card-name">Microsoft Outlook</div>
+        <div class="tool-card-type">Communication</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-card-icon">📅</span>
+        <div class="tool-card-name">Google Calendar</div>
+        <div class="tool-card-type">Scheduling</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-card-icon">🗃️</span>
+        <div class="tool-card-name">CRM Systems</div>
+        <div class="tool-card-type">Customer Management</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-card-icon">🎫</span>
+        <div class="tool-card-name">Zendesk</div>
+        <div class="tool-card-type">Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications strip -->
+<section style="background: var(--rose); padding: 3rem 0;">
+  <div class="container">
+    <div style="display: flex; justify-content: center; gap: 6rem; flex-wrap: wrap; align-items: center;">
+      <div style="text-align: center; color: white;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏅</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;">Horticulture NC II</div>
+        <div style="font-size: 0.75rem; opacity: 0.8; letter-spacing: 0.08em; margin-top: 4px;">TESDA · Jun – Dec 2016</div>
+      </div>
+      <div style="width: 1px; height: 60px; background: rgba(255,255,255,0.3);"></div>
+      <div style="text-align: center; color: white;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏅</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;">Agri-Crops NC I</div>
+        <div style="font-size: 0.75rem; opacity: 0.8; letter-spacing: 0.08em; margin-top: 4px;">TESDA · Jun – Dec 2015</div>
+      </div>
+      <div style="width: 1px; height: 60px; background: rgba(255,255,255,0.3);"></div>
+      <div style="text-align: center; color: white;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎓</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;">Agriculture</div>
+        <div style="font-size: 0.75rem; opacity: 0.8; letter-spacing: 0.08em; margin-top: 4px;">TESDA-KNAS · 2015 – 2017</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal">Contact</div>
+    <h2 class="section-title reveal">Ready to create<br>something beautiful?</h2>
+    <div class="contact-wrap reveal">
+      <div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">✉️</div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-val">paduacharirose7@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📞</div>
+          <div>
+            <div class="contact-info-label">Phone</div>
+            <div class="contact-info-val">09533 789 075</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <div class="contact-info-label">Location</div>
+            <div class="contact-info-val">Tagoloan, Misamis Oriental</div>
+          </div>
+        </div>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 0.5px solid var(--rose-light);">
+          <div style="font-size: 0.75rem; color: var(--warm-gray); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Reference</div>
+          <div style="font-weight: 500; color: var(--charcoal);">Louie Yanong</div>
+          <div style="font-size: 0.85rem; color: var(--warm-gray);">Operations Manager · Elim Magnolia</div>
+          <div style="font-size: 0.85rem; color: var(--rose); margin-top: 4px;">louiegenoyanong@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-big-letter">"</div>
+        <div class="contact-tagline">
+          Let's build your <span>brand story</span> together.
+        </div>
+        <div style="margin-top: 2rem;">
+          <a href="mailto:paduacharirose7@gmail.com" class="btn-primary">Send a Message</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed with ♥ · <strong>Charirose Padua</strong> · Marketing Designer & Creative Professional · 2025</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.transform = `translate(${mx-6}px, ${my-6}px)`; });
+  (function animate() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx-18}px, ${ry-18}px)`;
+    requestAnimationFrame(animate);
+  })();
+  document.querySelectorAll('a, button, .skill-cell, .tool-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '56px'; ring.style.height = '56px'; ring.style.marginLeft = '-10px'; ring.style.marginTop = '-10px'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; ring.style.marginLeft = '0'; ring.style.marginTop = '0'; });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal, .timeline-item');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger timeline
+  document.querySelectorAll('.timeline-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.12}s`;
+  });
+</script>
+</body>
+</html>
